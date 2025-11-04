@@ -1,0 +1,14 @@
+<DOCTYPE! HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<title>justWeather</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	<meta name="author" content ="Steve Rhodes" />
+</head>
+<body>
+	<h1>justWeather</h1>
+	<form th:action="@{/weather}" th:object="${request}" method="post">
+        <p>Enter City Name: <input type="text" th:field="*{city}" required /></p>
+        <button type="submit">Get Weather</button>
+</body>
+</html>
