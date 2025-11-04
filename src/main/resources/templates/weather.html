@@ -8,5 +8,7 @@
 <body>
 	<h1>justWeather</h1>
 	<p>Weather for <span th:text="${request.city}">City Name</span>:</p>
+	<p><span th:text="${request.response}"></span></p>
+    <p><a th:href="@{/}">Search again</a></p>
 </body>
 </html>

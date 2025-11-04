@@ -1,5 +1,7 @@
 package com.stevevrhodes.justWeather;
 
+import java.io.IOException;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,8 +17,9 @@ public class JustWeatherController {
 	}	
 	
 	@PostMapping("/weather")
-	public String weather(Request request, Model model) {
+	public String weather(Request request, Model model) throws IOException {
 		model.addAttribute("request", request);
+		request.getWeather(request.getCity());
 		return "weather";
 	}
 }
