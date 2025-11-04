@@ -4,16 +4,15 @@ import java.io.IOException;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.time.chrono.ChronoLocalDate;
+import java.util.ArrayList;
 
 public class Request{
 
 	private String city;
 	private String date = LocalDate.now().toString();
-	private String response;
+	private ArrayList<String> response;
 	
-	public Request() {
-		
-	}
+	public Request() {}
 	
 	public String getCity() {
 		return city;
@@ -29,10 +28,10 @@ public class Request{
 		this.date = date;
 	}
 	
-	public String getResponse() {
+	public ArrayList<String> getResponse() {
 		return response;
 	}
-	public void setResponse(String response) {
+	public void setResponse(ArrayList<String> response) {
 		this.response = response;
 	}
 	
