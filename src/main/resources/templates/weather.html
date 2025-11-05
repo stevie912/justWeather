@@ -8,16 +8,35 @@
 <body>
 	<h1>justWeather</h1>
 	<p>Weather for <span th:text="${request.city}">City Name</span> over the next 24 hours:</p>
-<!---	<tbody>
-		<tr th:each="weather : ${request.response}">
-            <td>
-                <p>Date: <span th:text="${weather}">Date</span></p>
- 
-                <hr/>
-            </td>
--->
 
-    <p th:each="i : ${#numbers.sequence(0, 7)}">
+	<table style="width:50%" border="3">
+		<thead>
+            <tr>
+				<th>Time</th>
+                <th>Description</th>
+                <th>Temp (C)</th>
+                <th>POP (%)</th>
+                <th>Cloudiness (%)</th>
+                <th>Wind (Kmh)</th>
+			</tr>
+		</thead>
+		<tbody>
+            <tr th:each="i : ${#numbers.sequence(0, 7)}">
+                <td th:text="${request.weatherObject.list().get(i).dtTxt()}"></td>
+                <td th:text="${request.weatherObject.list().get(i).weather().get(0).description()}"></td>
+                <td th:text="${request.weatherObject.list().get(i).main().temp()}"></td>
+                <td th:text="${request.weatherObject.list().get(i).pop() * 100}"></td>
+                <td th:text="${request.weatherObject.list().get(i).clouds().all()}"></td>
+                <td> 	<span th:text="${request.weatherObject.list().get(i).wind().speed()}"></span> 
+						 from 
+						<span th:text="${request.weatherObject.list().get(i).wind().deg()}"></span>
+						 deg
+				</td>
+			</tr>
+        </tbody>
+	</table>
+
+<!--    <p th:each="i : ${#numbers.sequence(0, 7)}">
 		Weather at <span th:text="${request.weatherObject.list().get(i).dtTxt()}">: </span></br/>
 		<span th:text="${request.weatherObject.list().get(i).weather().get(0).description()}"></span><br/>
         Temperature: <span th:text="${request.weatherObject.list().get(i).main().temp()}"></span> Celcius<br/>
@@ -25,7 +44,7 @@
 		Cloudiness: <span th:text="${request.weatherObject.list().get(i).clouds().all()}"></span>%<br/>
 		Wind: <span th:text="${request.weatherObject.list().get(i).wind().speed()}"></span> Kmh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></span>
 		<hr/>
-	</p>
+	</p>-->
     
 <!--	<hr/>
 		
