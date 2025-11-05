@@ -4,13 +4,16 @@ import java.io.IOException;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.time.chrono.ChronoLocalDate;
-import java.util.ArrayList;
+
+import com.fasterxml.jackson.databind.JsonNode;
 
 public class Request{
 
 	private String city;
 	private String date = LocalDate.now().toString();
-	private ArrayList<String> response;
+	private String response;
+	private JsonNode forecastNode;
+	public String forecastString;
 	
 	public Request() {}
 	
@@ -28,16 +31,19 @@ public class Request{
 		this.date = date;
 	}
 	
-	public ArrayList<String> getResponse() {
+	public String getResponse() {
 		return response;
 	}
-	public void setResponse(ArrayList<String> response) {
+	public void setResponse(String response) {
 		this.response = response;
 	}
 	
 	public void getWeather(String city) throws IOException {
 		WeatherApi api = new WeatherApi();
 		response = api.getForecast(city);
+		forecastNode = api.parseAndReturn(response);
+		forecastString = forecastNode.get("list.main").toString();
+		
 //		response = "the weather!";
 
 //		System.out.println(forecastString);

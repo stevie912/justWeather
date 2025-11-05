@@ -6,6 +6,11 @@ import java.util.Date;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 public class WeatherParser {
 	
 	public void parseAndPrint(String jsonResponse, String city, String userDate) {
@@ -31,6 +36,14 @@ public class WeatherParser {
 			System.out.println("Error parsing JSON");
 		}
 	}
+	
+	public JsonNode parseAndReturn(String jsonResponse) throws JsonMappingException, JsonProcessingException {
+		ObjectMapper objectMapper = new ObjectMapper();
+		JsonNode rootNode = objectMapper.readTree(jsonResponse);
+		return rootNode;
+		
+	}
+	
 
 }
 
