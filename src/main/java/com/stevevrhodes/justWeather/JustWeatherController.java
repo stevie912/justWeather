@@ -19,7 +19,16 @@ public class JustWeatherController {
 	@PostMapping("/weather")
 	public String weather(Request request, Model model) throws IOException {
 		model.addAttribute("request", request);
-		request.getWeather(request.getCity());
+		
+		try {
+			request.getWeather(request.getCity());
+		} catch (IOException e) {
+//			model.addAttribute("error", "Could not retrieve weather data. Please check the city name and try again.");
+			e.printStackTrace();
+			return "error";
+		}
+		
+//		request.getWeather(request.getCity());
 		return "weather";
 	}
 }

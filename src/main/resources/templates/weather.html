@@ -7,7 +7,7 @@
 </head>
 <body>
 	<h1>justWeather</h1>
-	<p>Weather for <span th:text="${request.city}">City Name</span>:</p>
+	<p>Weather for <span th:text="${request.city}">City Name</span> over the next 24 hours:</p>
 <!---	<tbody>
 		<tr th:each="weather : ${request.response}">
             <td>
@@ -16,19 +16,32 @@
                 <hr/>
             </td>
 -->
+
+    <p th:each="i : ${#numbers.sequence(0, 7)}">
+		Weather at <span th:text="${request.weatherObject.list().get(i).dtTxt()}">: </span></br/>
+		<span th:text="${request.weatherObject.list().get(i).weather().get(0).description()}"></span><br/>
+        Temperature: <span th:text="${request.weatherObject.list().get(i).main().temp()}"></span> Celcius<br/>
+		POP: <span th:text="${request.weatherObject.list().get(i).pop()}"></span>%<br/>
+		Cloudiness: <span th:text="${request.weatherObject.list().get(i).clouds().all()}"></span>%<br/>
+		Wind: <span th:text="${request.weatherObject.list().get(i).wind().speed()}"></span> Kmh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></span>
+		<hr/>
+	</p>
+    
+<!--	<hr/>
+		
 	<p>Weather at <span th:text="${request.weatherObject.list().get(0).dtTxt()}">: <span th:text="${request.weatherObject.list().get(0).weather().get(0).description()}"></span></p>
 	<p>Temperature: <span th:text="${request.weatherObject.list().get(0).main().temp()}"></span> Celcius</p> 
 	<p>POP: <span th:text="${request.weatherObject.list().get(0).pop()}"></span>%</p>
 	<p>Cloudiness: <span th:text="${request.weatherObject.list().get(0).clouds().all()}"></span>%</p>
-	<p>Wind: <span th:text="${request.weatherObject.list().get(0).wind().speed()}"></span> Kmh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></p>
+	<p>Wind: <span th:text="${request.weatherObject.list().get(0).wind().speed()}"></span> Kmh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></span></p>
 	<hr/>
 	
 	<p>Weather at <span th:text="${request.weatherObject.list().get(1).dtTxt()}">: <span th:text="${request.weatherObject.list().get(0).weather().get(0).description()}"></span></p>
 	<p>Temperature: <span th:text="${request.weatherObject.list().get(1).main().temp()}"></span> Celcius</p> 
 	<p>POP: <span th:text="${request.weatherObject.list().get(1).pop()}"></span>%</p>
 	<p>Cloudiness: <span th:text="${request.weatherObject.list().get(1).clouds().all()}"></span>%</p>
-	<p>Wind: <span th:text="${request.weatherObject.list().get(1).wind().speed()}"></span> Kmh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></p>
-	<hr/>
+	<p>Wind: <span th:text="${request.weatherObject.list().get(1).wind().speed()}"></span> Kmh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></span></p>
+	<hr/>-->
 	
     <p><a th:href="@{/}">Search again</a></p>
 	<br/>
