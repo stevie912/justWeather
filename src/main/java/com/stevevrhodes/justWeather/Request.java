@@ -12,8 +12,7 @@ public class Request{
 	private String city;
 	private String date = LocalDate.now().toString();
 	private String response;
-	private JsonNode forecastNode;
-	public String forecastString;
+	private WeatherObject weatherObject;
 	
 	public Request() {}
 	
@@ -38,11 +37,18 @@ public class Request{
 		this.response = response;
 	}
 	
+	public WeatherObject getWeatherObject() {
+		return weatherObject;
+	}
+	public void setWeatherObject(WeatherObject weatherObject) {
+		this.weatherObject = weatherObject;
+	}
+	
 	public void getWeather(String city) throws IOException {
 		WeatherApi api = new WeatherApi();
 		response = api.getForecast(city);
-		forecastNode = api.parseAndReturn(response);
-		forecastString = forecastNode.get("list.main").toString();
+		weatherObject = api.deserializeJson(response);
+
 		
 //		response = "the weather!";
 

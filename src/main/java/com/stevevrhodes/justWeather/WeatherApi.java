@@ -45,13 +45,19 @@ public class WeatherApi {
 		
 	}	
 	
-	
-	public JsonNode parseAndReturn(String jsonResponse) throws JsonMappingException, JsonProcessingException {
+	public WeatherObject deserializeJson(String jsonResponse) throws JsonMappingException, JsonProcessingException {
 		ObjectMapper objectMapper = new ObjectMapper();
-		JsonNode rootNode = objectMapper.readTree(jsonResponse);
-		return rootNode;
-		
+		WeatherObject weatherObject = objectMapper.readValue(jsonResponse, WeatherObject.class);
+		return weatherObject;
 	}
+	
+	
+//	public JsonNode parseAndReturn(String jsonResponse) throws JsonMappingException, JsonProcessingException {
+//		ObjectMapper objectMapper = new ObjectMapper();
+//		JsonNode rootNode = objectMapper.readTree(jsonResponse);
+//		return rootNode;
+//		
+//	}
 	
 //	public void parseToObject(String jsonResponse) {
 //		JSONObject jsonObject = new JSONObject(jsonResponse);

@@ -8,7 +8,8 @@ public record WeatherObject(
 	    String cod,
 	    int message,
 	    int cnt,
-	    List<ForecastList> list
+	    List<ForecastList> list,
+	    City city 
 	) {
 	    public record ForecastList(
 	        long dt,
@@ -20,6 +21,7 @@ public record WeatherObject(
 	        long visibility,
 	        double pop,
 	        Rain rain,
+	        Snow snow,
 	        Sys sys
 	    ) {}
 	    
@@ -56,7 +58,26 @@ public record WeatherObject(
 	        @JsonProperty("3h") double threeH
 	    ) {}
 	    
+	    public record Snow(
+	        @JsonProperty("3h") double threeH
+	    ) {}
 	    public record Sys(
 	        String pod
+	    ) {}
+	    
+	    public record City(
+	        long id,
+	        String name,
+	        Coord coord,
+	        String country,
+	        long population,
+	        long timezone,
+	        long sunrise,
+	        long sunset
+	    ) {}
+	    
+	    public record Coord(
+	        double lat,
+	        double lon
 	    ) {}
 	}

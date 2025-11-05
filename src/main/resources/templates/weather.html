@@ -16,7 +16,15 @@
                 <hr/>
             </td>
 -->
-<p><span th:text="${request.forecastString}"></span></p> 
+<!-- 	<p>Weather: <span th:text="${request.weatherObject.list().get(0).weather().get(0).description()}"></span></p> -->
+	<p>Temperature: <span th:text="${request.weatherObject.list().get(0).main().temp()}"></span></p> 
+	<p>POP: <span th:text="${request.weatherObject.list().get(0).pop()}"></span></p>
+	<p>Cloudiness: <span th:text="${request.weatherObject.list().get(0).clouds().all()}"></span></p>
+	<p>Wind: <span th:text="${request.weatherObject.list().get(0).wind().speed()}"></span>KMh, from <span th:text="${request.weatherObject.list().get(0).wind().deg()}"></p>
+
+	<hr/>
     <p><a th:href="@{/}">Search again</a></p>
+	<br/>
+	<span th:text="${request.weatherObject.list()}"></span>
 </body>
 </html>
