@@ -27,10 +27,10 @@
                 <td th:text="${request.weatherObject.list().get(i).main().temp()}"></td>
                 <td th:text="${request.weatherObject.list().get(i).pop() * 100}"></td>
                 <td th:text="${request.weatherObject.list().get(i).clouds().all()}"></td>
-                <td> 	<span th:text="${request.weatherObject.list().get(i).wind().speed()}"></span> 
-						 from 
-						<span th:text="${request.weatherObject.list().get(i).wind().deg()}"></span>
-						 deg
+            	<td><span th:text="${request.weatherObject.list().get(i).wind().speed()}"></span> 
+					 from 
+					<span th:text="${request.weatherObject.list().get(i).wind().deg()}"></span>
+					 deg
 				</td>
 			</tr>
         </tbody>
