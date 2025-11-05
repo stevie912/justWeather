@@ -7,7 +7,10 @@
 </head>
 <body>
 	<h1>justWeather</h1>
-	<p>Weather for <span th:text="${request.city}">City Name</span> over the next 24 hours:</p>
+	<br/>
+	<p>Weather for <span th:text="${request.weatherObject.city().name()}">City Name</span>, <span th:text="${request.weatherObject.city().country()}"></span> over the next 24 hours:</p>
+	<p>Sunrise: <span th:text="${request.sunrise}"></span> | Sunset: <span th:text="${request.sunset}"></span></p>
+	<br/>
 
 	<table style="width:50%" border="3">
 		<thead>
@@ -15,6 +18,8 @@
 				<th>Time</th>
                 <th>Description</th>
                 <th>Temp (C)</th>
+				<th>Feels Like (C)</th>
+				<th>Humidity (%)</th>
                 <th>POP (%)</th>
                 <th>Cloudiness (%)</th>
                 <th>Wind (Kmh)</th>
@@ -25,6 +30,8 @@
                 <td th:text="${request.weatherObject.list().get(i).dtTxt()}"></td>
                 <td th:text="${request.weatherObject.list().get(i).weather().get(0).description()}"></td>
                 <td th:text="${request.weatherObject.list().get(i).main().temp()}"></td>
+				<td th:text="${request.weatherObject.list().get(i).main().feelsLike()}"></td>
+				<td th:text="${request.weatherObject.list().get(i).main().humidity()}"></td>
                 <td th:text="${request.weatherObject.list().get(i).pop() * 100}"></td>
                 <td th:text="${request.weatherObject.list().get(i).clouds().all()}"></td>
             	<td><span th:text="${request.weatherObject.list().get(i).wind().speed()}"></span> 
