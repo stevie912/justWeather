@@ -11,7 +11,6 @@ public class Request{
 
 	private String city;
 	private String date = LocalDate.now().toString();
-	private String response;
 	private WeatherObject weatherObject;
 	
 	public Request() {}
@@ -30,13 +29,6 @@ public class Request{
 		this.date = date;
 	}
 	
-	public String getResponse() {
-		return response;
-	}
-	public void setResponse(String response) {
-		this.response = response;
-	}
-	
 	public WeatherObject getWeatherObject() {
 		return weatherObject;
 	}
@@ -46,16 +38,7 @@ public class Request{
 	
 	public void getWeather(String city) throws IOException {
 		WeatherApi api = new WeatherApi();
-		response = api.getForecast(city);
-		weatherObject = api.deserializeJson(response);
-
-		
-//		response = "the weather!";
-
-//		System.out.println(forecastString);
-//		WeatherParser parser = new WeatherParser();
-//		parser.parseAndPrint(response, city, date);
-		
-		
+		weatherObject = api.getForecast(city);
+			
 	}
 }

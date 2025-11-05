@@ -15,7 +15,7 @@ public record WeatherObject(
 	        long dt,
 	        Main main,
 	        @JsonProperty("dt_txt") String dtTxt,
-	        Weather[] weather,
+	        List<Weather> weather,
 	        Clouds clouds,
 	        Wind wind,
 	        long visibility,
