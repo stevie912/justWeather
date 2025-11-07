@@ -51,6 +51,7 @@ public record WeatherObject(
 	    public record Wind(
 	        double speed,
 	        int deg,
+	        String direction,
 	        double gust
 	    ) {}
 	    

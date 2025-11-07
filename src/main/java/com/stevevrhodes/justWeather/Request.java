@@ -24,7 +24,7 @@ public class Request{
 		weatherObject = api.getForecast(city);
 		sunrise = formatUnixTime(weatherObject.city().sunrise());
 		sunset = formatUnixTime(weatherObject.city().sunset());
-		windDirection = getWindDirectionFromDegrees(weatherObject.list().get(0).wind().deg());	//this only gets the first forecast's wind direction, needs to happen within the weather template
+//		windDirection = getWindDirectionFromDegrees(weatherObject.list().get(0).wind().deg());	//this only gets the first forecast's wind direction, needs to happen within the weather template
 			
 	}
 	
@@ -36,11 +36,15 @@ public class Request{
 	    return formattedTime;
 	}
 	
-	private String getWindDirectionFromDegrees(int degrees) {
-		String[] directions = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-		int index = (int)((degrees + 22.5) / 45) % 8;
-		return directions[index];
-	}
+//	private void convertWindDirection(WeatherObject weatherObject) {
+//		String[] directions = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+//		
+//		for (WeatherObject.ForecastList forecast : weatherObject.list()) {
+//			int degrees = forecast.wind().deg();
+//			forecast.wind().direction() = directions[(int)((degrees + 22.5) / 45) % 8];
+//		}
+//		
+//	}
 	
 	//get/set methods
 	public String getCity() {

@@ -17,7 +17,7 @@ public class JustWeatherController {
 	}	
 	
 	@PostMapping("/weather")
-	public String weather(Request request, Model model) throws IOException {
+	public String weather(Request request, Model model) {
 		model.addAttribute("request", request);
 		
 		try {
