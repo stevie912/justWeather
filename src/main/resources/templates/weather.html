@@ -1,15 +1,12 @@
 <!DOCTYPE HTML>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
-<head  th:replace="fragments/head :: head">
+<head  th:replace="~{fragments/head :: head}">
 </head>
 
-<body>
-	<h1>justWeather</h1>
-	<br/>
-	<p>Weather for <span th:text="${request.weatherObject.city().name()}">City Name</span>, <span th:text="${request.weatherObject.city().country()}"></span> over the next 24 hours:</p>
-	<p>Sunrise: <span th:text="${request.sunrise}"></span> | Sunset: <span th:text="${request.sunset}"></span></p>
-	<br/>
+<!--opens <body>-->
+<div th:replace="~{fragments/header :: header}">
+</div>
 
 	<table style="width:50%" border="3">
 		<thead>
@@ -73,7 +70,7 @@
 	<span th:text="${request.weatherObject.list()}"></span>
 </body>
 
-<footer th:replace="fragments/footer :: footer">
+<footer th:replace="~{fragments/footer :: footer}">
 </footer>
 
 </html>
