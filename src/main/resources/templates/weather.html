@@ -40,7 +40,9 @@
 	        </tbody>
 		</table>
 		<br/>	
-	    <button type="button" th:href="@{/}" class="btn btn-outline-light btn-sm" >New forecacst</button>
+		<form th:action="@{/}" method="get">
+	    	<button type="submit" class="btn btn-outline-light btn-sm">New forecacst</button>
+		</form>
 		<br/>
 	</div>
 <!--	<span th:text="${request.weatherObject.list()}"></span>
