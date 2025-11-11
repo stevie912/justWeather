@@ -44,9 +44,74 @@
 	    	<button type="submit" class="btn btn-outline-light btn-sm">New forecacst</button>
 		</form>
 		<br/>
-	</div>
+		
+		<div class="container text-center">
+			<div class="row justify-content-md-center" th:each="i : ${#numbers.sequence(0,7)}">
+				<!--temprorary testing table-->
+				<div class="col col-lg-2">
+				</div>
+				<div class="col-md-auto">
+					<table class="table table-borderless table-sm">
+						<thead>
+							<th colspan="2" th:text="${request.weatherObject.list().get(i).dtTxt()}"></th>
+						</thead>
+						<tbody>
+							<tr> 
+								<td th:text="${request.weatherObject.list().get(i).weather().get(0).description()}"></td>
+<!--							    <td <img th:src="'https://openweathermap.org/img/wn/' + ${request.weatherObject.list().get(i).weather().get(0).icon()} + '@2x.png'" alt="Weather icon"></td>
+-->								<td></td>
+							</tr>
+							<tr>
+								<td th:text="'Temp: ' + ${request.weatherObject.list().get(i).main().temp()} + ' °C'"></td>
+								<td th:text="'POP: ' + (${request.weatherObject.list().get(i).pop()} * 100) + ' %'"></td>
+							</tr>
+							<tr>
+								<td th:text="'Feels Like: ' + ${request.weatherObject.list().get(i).main().feelsLike()} + ' °C'"></td>
+								<td th:text="'Humidity: ' + ${request.weatherObject.list().get(i).main().humidity()} + ' %'"></td>
+							</tr>
+							<tr>
+								<td th:text="'Cloudiness: ' + ${request.weatherObject.list().get(i).clouds().all()} + ' %'"></td>
+								<td th:text="'Wind: ' + ${request.weatherObject.list().get(i).wind().speed()} + ' Kmh from ' + ${request.weatherObject.list().get(i).wind().deg()} + ' deg'"></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<div class="col col-lg-2">
+				</div>
+				
+				<!--end temp table-->
+					
+			<!--<div class="row row-cols-4" th:each="i : ${#numbers.sequence(0,7)}">
+				<table class="table table-borderless table-sm">
+					<thead>
+						<th th:text="${request.weatherObject.list().get(i).dtTxt()}"></th>
+					</thead>
+					<tbody>
+						<tr> 
+							<td th:text="${request.weatherObject.list().get(i).weather().get(0).description()}"></td>
+						    <td <img th:src="'https://openweathermap.org/img/wn/' + ${request.weatherObject.list().get(i).weather().get(0).icon()} + '@2x.png'" alt="Weather icon"></td>
+						</tr>
+						<tr>
+							<td th:text="'Temp: ' + ${request.weatherObject.list().get(i).main().temp()} + ' °C'"></td>
+							<td th:text="'POP: ' + (${request.weatherObject.list().get(i).pop()} * 100) + ' %'"></td>
+						</tr>
+						<tr>
+							<td th:text="'Feels Like: ' + ${request.weatherObject.list().get(i).main().feelsLike()} + ' °C'"></td>
+							<td th:text="'Humidity: ' + ${request.weatherObject.list().get(i).main().humidity()} + ' %'"></td>
+						</tr>
+						<tr>
+							<td th:text="'Cloudiness: ' + ${request.weatherObject.list().get(i).clouds().all()} + ' %'"></td>
+							<td th:text="'Wind: ' + ${request.weatherObject.list().get(i).wind().speed()} + ' Kmh from ' + ${request.weatherObject.list().get(i).wind().deg()} + ' deg'"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>-->
+		</div>
+                
+</div>
 <!--	<span th:text="${request.weatherObject.list()}"></span>
---></body>
+-->
+</body>
 
 <footer th:replace="~{fragments/footer :: footer}">
 </footer>

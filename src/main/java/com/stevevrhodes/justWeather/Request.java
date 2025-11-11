@@ -24,6 +24,7 @@ public class Request{
 		weatherObject = api.getForecast(city);
 		sunrise = formatUnixTime(weatherObject.city().sunrise());
 		sunset = formatUnixTime(weatherObject.city().sunset());
+		//TODO: round POP to nearest whole percent (in html??)
 //		windDirection = getWindDirectionFromDegrees(weatherObject.list().get(0).wind().deg());	//this only gets the first forecast's wind direction, needs to happen within the weather template
 			
 	}
