@@ -11,7 +11,7 @@ public class Request{
 
 	private String city;
 	private String date = LocalDate.now().toString();
-	private WeatherObject weatherObject;
+	private WeatherResponse weatherResponse;
 	private String sunrise;
 	private String sunset;
 	private String windDirection;	//maybe ditch this and just do it in the template?
@@ -21,9 +21,9 @@ public class Request{
 		
 	public void getWeather(String city) throws IOException {
 		WeatherApi api = new WeatherApi();
-		weatherObject = api.getForecast(city);
-		sunrise = formatUnixTime(weatherObject.city().sunrise());
-		sunset = formatUnixTime(weatherObject.city().sunset());
+		weatherResponse = api.getForecast(city);
+		sunrise = formatUnixTime(weatherResponse.getCity().getSunrise());
+		sunset = formatUnixTime(weatherResponse.getCity().getSunset());
 		//TODO: round POP to nearest whole percent (in html??)
 //		windDirection = getWindDirectionFromDegrees(weatherObject.list().get(0).wind().deg());	//this only gets the first forecast's wind direction, needs to happen within the weather template
 			
@@ -62,11 +62,11 @@ public class Request{
 		this.date = date;
 	}
 	
-	public WeatherObject getWeatherObject() {
-		return weatherObject;
+	public WeatherResponse getWeatherResponse() {
+		return weatherResponse;
 	}
-	public void setWeatherObject(WeatherObject weatherObject) {
-		this.weatherObject = weatherObject;
+	public void setWeatherResponse(WeatherResponse weatherResponse) {
+		this.weatherResponse = weatherResponse;
 	}
 	
 	public String getSunrise() {

@@ -17,7 +17,7 @@ public class WeatherApi {
 	@Value("${WEATHER_apiKey}") 
 	private static final String BASE_URL = "https://api.openweathermap.org/data/2.5/forecast";
 	
-	public WeatherObject getForecast(String city) throws IOException {
+	public WeatherResponse getForecast(String city) throws IOException {
 		String apiUrl = BASE_URL + "?q=" + URLEncoder.encode(city, StandardCharsets.UTF_8.toString()) + "&appid=" + apiKey + "&units=metric";
 		URL url = new URL(apiUrl);
 		HttpURLConnection connection = (HttpURLConnection) url.openConnection();
@@ -38,10 +38,10 @@ public class WeatherApi {
 		
 	}	
 	
-	private WeatherObject deserializeJson(String jsonResponse) throws JsonMappingException, JsonProcessingException {
+	private WeatherResponse deserializeJson(String jsonResponse) throws JsonMappingException, JsonProcessingException {
 		ObjectMapper objectMapper = new ObjectMapper();
-		WeatherObject weatherObject = objectMapper.readValue(jsonResponse, WeatherObject.class);
-		return weatherObject;
+		WeatherResponse weatherResponse = objectMapper.readValue(jsonResponse, WeatherResponse.class);
+		return weatherResponse;
 	}
 	
 
