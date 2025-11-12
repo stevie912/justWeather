@@ -40,8 +40,10 @@ public class WeatherResponse {
         private Wind wind;
         private long visibility;
         private double pop;
+        private int popPercentage;
         private Rain rain;
         private Snow snow;
+        private int pptTotal;
         private Sys sys;
 
         public ForecastList() {}
@@ -69,12 +71,21 @@ public class WeatherResponse {
 
         public double getPop() { return pop; }
         public void setPop(double pop) { this.pop = pop; }
-
+        
+		public int getPopPercentage() { return popPercentage; }
+		public void setPopPercentage(int popPercentage) { this.popPercentage = popPercentage; }
+		
         public Rain getRain() { return rain; }
         public void setRain(Rain rain) { this.rain = rain; }
 
         public Snow getSnow() { return snow; }
         public void setSnow(Snow snow) { this.snow = snow; }
+        
+        public int getPptTotal() { return pptTotal; }
+        public void setPptTotal(int pptTotal) { this.pptTotal = pptTotal; }
+        
+//        public PptTotal getPptTotal() {return pptTotal; }
+//        public void setPptTotal(PptTotal pptTotal) { this.pptTotal = pptTotal; }
 
         public Sys getSys() { return sys; }
         public void setSys(Sys sys) { this.sys = sys; }
@@ -82,9 +93,9 @@ public class WeatherResponse {
 
     // Nested class: Main
     public static class Main {
-        private double temp;
+        private int temp;
         @JsonProperty("feels_like")
-        private double feelsLike;
+        private int feelsLike;
         @JsonProperty("temp_min")
         private double tempMin;
         @JsonProperty("temp_max")
@@ -100,11 +111,11 @@ public class WeatherResponse {
 
         public Main() {}
 
-        public double getTemp() { return temp; }
-        public void setTemp(double temp) { this.temp = temp; }
+        public int getTemp() { return temp; }
+        public void setTemp(int temp) { this.temp = temp; }
 
-        public double getFeelsLike() { return feelsLike; }
-        public void setFeelsLike(double feelsLike) { this.feelsLike = feelsLike; }
+        public int getFeelsLike() { return feelsLike; }
+        public void setFeelsLike(int feelsLike) { this.feelsLike = feelsLike; }
 
         public double getTempMin() { return tempMin; }
         public void setTempMin(double tempMin) { this.tempMin = tempMin; }
@@ -162,15 +173,15 @@ public class WeatherResponse {
 
     // Nested class: Wind
     public static class Wind {
-        private double speed;
+        private int speed;
         private int deg;
         private String direction;
-        private double gust;
+        private int gust;
 
         public Wind() {}
 
-        public double getSpeed() { return speed; }
-        public void setSpeed(double speed) { this.speed = speed; }
+        public int getSpeed() { return speed; }
+        public void setSpeed(int speed) { this.speed = speed; }
 
         public int getDeg() { return deg; }
         public void setDeg(int deg) { this.deg = deg; }
@@ -178,31 +189,41 @@ public class WeatherResponse {
         public String getDirection() { return direction; }
         public void setDirection(String direction) { this.direction = direction; }
 
-        public double getGust() { return gust; }
-        public void setGust(double gust) { this.gust = gust; }
+        public int getGust() { return gust; }
+        public void setGust(int gust) { this.gust = gust; }
     }
 
     // Nested class: Rain
     public static class Rain {
         @JsonProperty("3h")
-        private double threeH;
+        private int threeH;
 
         public Rain() {}
 
-        public double getThreeH() { return threeH; }
-        public void setThreeH(double threeH) { this.threeH = threeH; }
+        public int getThreeH() { return threeH; }
+        public void setThreeH(int threeH) { this.threeH = threeH; }
     }
 
     // Nested class: Snow
     public static class Snow {
         @JsonProperty("3h")
-        private double threeH;
+        private int threeH;
 
         public Snow() {}
 
-        public double getThreeH() { return threeH; }
-        public void setThreeH(double threeH) { this.threeH = threeH; }
+        public int getThreeH() { return threeH; }
+        public void setThreeH(int threeH) { this.threeH = threeH; }
     }
+    
+//    //Nested class: PptTotal
+//	public static class PptTotal {
+//		private int total3h;
+//		
+//		public PptTotal() {};
+//		
+//		public int getTotal3h() { return total3h; }
+//		public void setTotal3h(int total3h) { this.total3h = total3h; }
+//	}
 
     // Nested class: Sys
     public static class Sys {

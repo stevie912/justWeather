@@ -8,6 +8,10 @@
 <div th:replace="~{fragments/header :: header}">
 </div>
 
+	<div class="text-center">
+        <h2 th:text="'Weather Forecast for ' + ${request.city}"></h2>
+        <br/>
+    </div>
 	<div class="justify-content-center text-center">
 		<table class="table">
 			<thead>
@@ -29,12 +33,10 @@
 	                <td th:text="${request.weatherResponse.getList().get(i).getMain().getTemp()}"></td>
 					<td th:text="${request.weatherResponse.getList().get(i).getMain().getFeelsLike()}"></td>
 					<td th:text="${request.weatherResponse.getList().get(i).getMain().getHumidity()}"></td>
-	                <td th:text="${request.weatherResponse.getList().get(i).getPop() * 100}"></td>
+	                <td th:text="${request.weatherResponse.getList().get(i).getPopPercentage()}"></td>
 	                <td th:text="${request.weatherResponse.getList().get(i).getClouds().getAll()}"></td>
 	            	<td><span th:text="${request.weatherResponse.getList().get(i).getWind().getSpeed()}"></span> 
-						 from 
-						<span th:text="${request.weatherResponse.getList().get(i).getWind().getDeg()}"></span>
-						 deg
+						<span th:text="${request.weatherResponse.getList().get(i).getWind().getDirection()}"></span>
 					</td>
 				</tr>
 	        </tbody>
@@ -50,7 +52,7 @@
 				<div class="col col-lg-2">
 				</div>
 				<div class="col-md-auto">
-					<table class="table table-borderless table-sm">
+					<table class="table table-borderless">
 						<thead>
 							<th colspan="2" th:text="${request.weatherResponse.getList().get(i).getDtTxt()}"></th>
 						</thead>
@@ -62,7 +64,8 @@
 							</tr>
 							<tr>
 								<td th:text="'Temp: ' + ${request.weatherResponse.getList().get(i).getMain().getTemp()} + ' °C'"></td>
-								<td th:text="'POP: ' + (${request.weatherResponse.getList().get(i).getPop()} * 100) + ' %'"></td>
+								<td th:text="'PPT: ' + ${request.weatherResponse.getList().get(i).getPopPercentage()} + '%, ' 
+											+ ${request.weatherResponse.getList().get(i).getPptTotal()} + 'mm'"></td>
 							</tr>
 							<tr>
 								<td th:text="'Feels Like: ' + ${request.weatherResponse.getList().get(i).getMain().getFeelsLike()} + ' °C'"></td>
@@ -70,7 +73,7 @@
 							</tr>
 							<tr>
 								<td th:text="'Cloudiness: ' + ${request.weatherResponse.getList().get(i).getClouds().getAll()} + ' %'"></td>
-								<td th:text="'Wind: ' + ${request.weatherResponse.getList().get(i).getWind().getSpeed()} + ' Kmh from ' + ${request.weatherResponse.getList().get(i).getWind().getDeg()} + ' deg'"></td>
+								<td th:text="'Wind: ' + ${request.weatherResponse.getList().get(i).getWind().getSpeed()} + ' Kmh ' + ${request.weatherResponse.getList().get(i).getWind().getDirection()}"></td>
 							</tr>
 						</tbody>
 					</table>
@@ -81,8 +84,10 @@
 		</div>
                 
 </div>
-<!--	<span th:text="${request.weatherResponse.getList()}"></span>
--->
+<br/>
+<br/>
+<br/>
+
 </body>
 
 <footer th:replace="~{fragments/footer :: footer}">

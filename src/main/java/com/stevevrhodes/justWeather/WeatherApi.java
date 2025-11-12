@@ -1,4 +1,7 @@
 package com.stevevrhodes.justWeather;
+/***
+ * Class to handle API requests to OpenWeatherMap and deserialize JSON response, returning WeatherResponse object
+ ***/
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -16,6 +19,7 @@ public class WeatherApi {
 	
 	@Value("${WEATHER_apiKey}") 
 	private static final String BASE_URL = "https://api.openweathermap.org/data/2.5/forecast";
+	private String jsonString;
 	
 	public WeatherResponse getForecast(String city) throws IOException {
 		String apiUrl = BASE_URL + "?q=" + URLEncoder.encode(city, StandardCharsets.UTF_8.toString()) + "&appid=" + apiKey + "&units=metric";
@@ -34,7 +38,9 @@ public class WeatherApi {
 		
 		reader.close();
 		
-		return deserializeJson(response.toString());
+		jsonString = response.toString();
+		
+		return deserializeJson(jsonString);
 		
 	}	
 	
@@ -43,6 +49,12 @@ public class WeatherApi {
 		WeatherResponse weatherResponse = objectMapper.readValue(jsonResponse, WeatherResponse.class);
 		return weatherResponse;
 	}
+	
+//	public WeatherRecord deserializeJsonRecord() throws JsonMappingException, JsonProcessingException {
+//		ObjectMapper objectMapper = new ObjectMapper();
+//		WeatherRecord weatherRecord = objectMapper.readValue(jsonString, WeatherRecord.class);
+//		return weatherRecord;
+//	}
 	
 
 
