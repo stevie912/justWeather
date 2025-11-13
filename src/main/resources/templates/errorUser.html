@@ -1,0 +1,20 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head  th:replace="~{fragments/head :: head}">
+</head>
+
+<!--opens <body>-->
+<div th:replace="~{fragments/header :: header}">
+</div>
+
+	<br/>
+	<p>An error occurred with the parameters you entered. Please try again.</p>
+<!--	<p th:text="${errorMessage}">Error Message</p>
+-->	<p><a th:href="@{/}">Return to Home</a></p>
+</body>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+</html>

@@ -1,11 +1,11 @@
 package com.stevevrhodes.justWeather;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 
 /*
  * TODO for project:
  * Ver 1:
- * better error handling - at least, one for user faults and one for system faults 
  * more robust city selection...country? can I do 'use location'?
  * split mobile and desktop views
  * add option for length of forecast
@@ -36,10 +36,12 @@ public class JustWeatherController {
 		
 		try {
 			request.getWeather(request.getCity(), weatherApi);
-		} catch (IOException e) {
-//			model.addAttribute("error", "Could not retrieve weather data. Please check the city name and try again.");
+		} catch (FileNotFoundException e) {
 			e.printStackTrace();
-			return "error";
+			return "errorUser";
+		} catch (IOException e) {
+			e.printStackTrace();
+			return "errorSys";
 		}
 		
 		return "weather";
