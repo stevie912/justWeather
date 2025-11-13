@@ -10,32 +10,15 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class Request{
 	private String city;
 	private WeatherResponse weatherResponse;
-	private String sunrise;
-	private String sunset;
 
 	public Request() {}
 	
-	public void getWeather(String city) throws IOException {
-		WeatherApi api = new WeatherApi();
+	public void getWeather(String city, WeatherApi api) throws IOException {
 		weatherResponse = api.getForecast(city);
-		
 		ProcessResponse processResponse = new ProcessResponse();
 		processResponse.format(weatherResponse);
-		
-		sunrise = formatUnixTime(weatherResponse.getCity().getSunrise());
-		sunset = formatUnixTime(weatherResponse.getCity().getSunset());
-			
 	}
-	
-	private String formatUnixTime(long unixSeconds) {
-		java.util.Date date = new java.util.Date(unixSeconds*1000L); 
-	    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("HH:mm:ss"); 
-	    sdf.setTimeZone(java.util.TimeZone.getDefault()); 
-	    String formattedTime = sdf.format(date);
-	    return formattedTime;
-	}
-	
-	
+
 	//getters and setters
 	public String getCity() {
 		return city;
@@ -49,19 +32,6 @@ public class Request{
 	}
 	public void setWeatherResponse(WeatherResponse weatherResponse) {
 		this.weatherResponse = weatherResponse;
-	}
-	
-	public String getSunrise() {
-		return sunrise;
-	}
-	public void setSunrise(String sunrise) {
-		this.sunrise = sunrise;
-	}
-	public String getSunset() {
-		return sunset;
-	}
-	public void setSunset(String sunset) {
-		this.sunset = sunset;
 	}
 
 }

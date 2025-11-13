@@ -1,4 +1,7 @@
 package com.stevevrhodes.justWeather;
+/***
+ * class to process and format WeatherResponse data for display
+ ***/
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -11,13 +14,9 @@ public class ProcessResponse {
 	ProcessResponse() {}
 	
 	public void format(WeatherResponse response) {
-
-		processWind(response);
-		
-		processPpt(response);
-		
+		processWind(response);	
+		processPpt(response);	
 		formatDateTime(response);
-
 	}
 	
 	private void processWind(WeatherResponse response) {
@@ -57,12 +56,6 @@ public class ProcessResponse {
 		String pattern = "E, MMM dd'  -  ' h a";
 		for (WeatherResponse.ForecastList forecast : response.getList()) {
 			forecast.setDtTxt(format(forecast.getDt(), pattern));
-//			long unixTime = forecast.getDt();
-//			Instant instant = Instant.ofEpochSecond(unixTime);
-//			ZoneId zoneId = ZoneId.systemDefault();
-//			LocalDateTime localDateTime = LocalDateTime.ofInstant(instant,  zoneId);
-//			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("E, MMM dd'  -  ' h a", Locale.US);
-//			forecast.setDtTxt(localDateTime.format(formatter));
 		}
 		
 		//convert sunrise/sunset
@@ -78,6 +71,4 @@ public class ProcessResponse {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern, Locale.US);
 		return localDateTime.format(formatter);
 	}
-
-
 }

@@ -14,10 +14,15 @@ import java.nio.charset.StandardCharsets;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
 
+@Service
 public class WeatherApi {
 	
 	@Value("${WEATHER_apiKey}") 
+***REMOVED***
+	
 	private static final String BASE_URL = "https://api.openweathermap.org/data/2.5/forecast";
 	private String jsonString;
 	
@@ -44,14 +49,5 @@ public class WeatherApi {
 		WeatherResponse weatherResponse = objectMapper.readValue(jsonResponse, WeatherResponse.class);
 		return weatherResponse;
 	}
-	
-//	public WeatherRecord deserializeJsonRecord() throws JsonMappingException, JsonProcessingException {
-//		ObjectMapper objectMapper = new ObjectMapper();
-//		WeatherRecord weatherRecord = objectMapper.readValue(jsonString, WeatherRecord.class);
-//		return weatherRecord;
-//	}
-	
-
-
 	
 }
