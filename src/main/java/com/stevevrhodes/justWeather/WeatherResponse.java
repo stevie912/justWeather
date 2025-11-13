@@ -214,16 +214,6 @@ public class WeatherResponse {
         public int getThreeH() { return threeH; }
         public void setThreeH(int threeH) { this.threeH = threeH; }
     }
-    
-//    //Nested class: PptTotal
-//	public static class PptTotal {
-//		private int total3h;
-//		
-//		public PptTotal() {};
-//		
-//		public int getTotal3h() { return total3h; }
-//		public void setTotal3h(int total3h) { this.total3h = total3h; }
-//	}
 
     // Nested class: Sys
     public static class Sys {
@@ -244,7 +234,9 @@ public class WeatherResponse {
         private long population;
         private long timezone;
         private long sunrise;
+        private String sunriseTxt;
         private long sunset;
+        private String sunsetTxt;
 
         public City() {}
 
@@ -268,9 +260,15 @@ public class WeatherResponse {
 
         public long getSunrise() { return sunrise; }
         public void setSunrise(long sunrise) { this.sunrise = sunrise; }
+        
+        public String getSunriseTxt() { return sunriseTxt; }
+        public void setSunriseTxt(String sunriseTxt) { this.sunriseTxt = sunriseTxt; }
 
         public long getSunset() { return sunset; }
         public void setSunset(long sunset) { this.sunset = sunset; }
+        
+        public String getSunsetTxt() { return sunsetTxt; }
+        public void setSunsetTxt(String sunsetTxt) { this.sunsetTxt = sunsetTxt; }
     }
 
     // Nested class: Coord

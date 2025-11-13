@@ -28,20 +28,15 @@ public class WeatherApi {
 		connection.setRequestMethod("GET");
 		
 		BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-		
 		StringBuilder response = new StringBuilder();
 		String line;
-		
 		while ((line = reader.readLine()) != null) {
 			response.append(line);
 		}
-		
 		reader.close();
-		
 		jsonString = response.toString();
 		
 		return deserializeJson(jsonString);
-		
 	}	
 	
 	private WeatherResponse deserializeJson(String jsonResponse) throws JsonMappingException, JsonProcessingException {

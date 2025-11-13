@@ -23,7 +23,6 @@ public class ProcessResponse {
 	private void processWind(WeatherResponse response) {
 		//convert wind degrees to compass direction
 		String[] directions = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
-		
 		for (WeatherResponse.ForecastList forecast : response.getList()) {
 			int degrees = forecast.getWind().getDeg();
 			String direction = directions[(int)((degrees + 22.5) / 45) % 8];
@@ -52,32 +51,32 @@ public class ProcessResponse {
 		}
 	}
 	
-	public void formatDateTime(WeatherResponse response) {				//***code is autofilled from copilot, not edited yet***
-		//convert unix timestamps to human-readable date/time	
+	public void formatDateTime(WeatherResponse response) {				
+		//convert unix timestamps to regular date/time	
+		//convert forecast dt
+		String pattern = "E, MMM dd'  -  ' h a";
 		for (WeatherResponse.ForecastList forecast : response.getList()) {
-			long unixTime = forecast.getDt();
-			Instant instant = Instant.ofEpochSecond(unixTime);
-			ZoneId zoneId = ZoneId.systemDefault();
-			LocalDateTime localDateTime = LocalDateTime.ofInstant(instant,  zoneId);
-			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("E, MMM dd'  -  ' h a", Locale.US);
-			forecast.setDtTxt(localDateTime.format(formatter));
+			forecast.setDtTxt(format(forecast.getDt(), pattern));
+//			long unixTime = forecast.getDt();
+//			Instant instant = Instant.ofEpochSecond(unixTime);
+//			ZoneId zoneId = ZoneId.systemDefault();
+//			LocalDateTime localDateTime = LocalDateTime.ofInstant(instant,  zoneId);
+//			DateTimeFormatter formatter = DateTimeFormatter.ofPattern("E, MMM dd'  -  ' h a", Locale.US);
+//			forecast.setDtTxt(localDateTime.format(formatter));
 		}
 		
-		
-//		//format sunrise and sunset times in city info
-//		long sunriseSeconds = response.getCity().getSunrise();
-//		java.util.Date sunriseDate = new java.util.Date(sunriseSeconds*1000L); 
-//	    java.text.SimpleDateFormat sdfSunrise = new java.text.SimpleDateFormat("HH:mm:ss"); 
-//	    sdfSunrise.setTimeZone(java.util.TimeZone.getDefault()); 
-//	    String formattedSunrise = sdfSunrise.format(sunriseDate);
-//	    response.getCity().setSunriseFormatted(formattedSunrise);
-//	    
-//	    long sunsetSeconds = response.getCity().getSunset();
-//		java.util.Date sunsetDate = new java.util.Date(sunsetSeconds*1000L); 
-//	    java.text.SimpleDateFormat sdfSunset = new java.text.SimpleDateFormat("HH:mm:ss"); 
-//	    sdfSunset.setTimeZone(java.util.TimeZone.getDefault()); 
-//	    String formattedSunset = sdfSunset.format(sunsetDate);
-//	    response.getCity().setSunsetFormatted(formattedSunset);
+		//convert sunrise/sunset
+		pattern = "h:mm a";
+		response.getCity().setSunriseTxt(format(response.getCity().getSunrise(), pattern));
+		response.getCity().setSunsetTxt(format(response.getCity().getSunset(), pattern));
+	}
+	
+	private String format(long unixSeconds, String pattern) {
+		Instant instant = Instant.ofEpochSecond(unixSeconds);
+		ZoneId zoneId = ZoneId.systemDefault();
+		LocalDateTime localDateTime = LocalDateTime.ofInstant(instant,  zoneId);
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern, Locale.US);
+		return localDateTime.format(formatter);
 	}
 
 

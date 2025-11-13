@@ -28,7 +28,6 @@ public class JustWeatherController {
 			return "error";
 		}
 		
-//		request.getWeather(request.getCity());
 		return "weather";
 	}
 }
