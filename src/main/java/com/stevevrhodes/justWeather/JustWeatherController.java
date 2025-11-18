@@ -1,7 +1,5 @@
 package com.stevevrhodes.justWeather;
 
-import java.io.FileNotFoundException;
-import java.io.IOException;
 
 /*
  * TODO for project:
@@ -10,6 +8,13 @@ import java.io.IOException;
  * split mobile and desktop views
  * add option for length of forecast
  */
+import java.util.List;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.security.KeyStore.Entry;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +24,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class JustWeatherController {
     private final WeatherApi weatherApi;
+    private Boolean custom = false;
     // Constructor injection
     public JustWeatherController(WeatherApi weatherApi) {
         this.weatherApi = weatherApi;
@@ -33,7 +39,7 @@ public class JustWeatherController {
 	@PostMapping("/weather")
 	public String weather(Request request, Model model) {
 		model.addAttribute("request", request);
-		
+		//get weather forecast for selected location
 		try {
 			request.getWeather(request.getCity(), weatherApi);
 		} catch (FileNotFoundException e) {
@@ -43,7 +49,61 @@ public class JustWeatherController {
 			e.printStackTrace();
 			return "errorSys";
 		}
+		//determine if user chose a custom forecast, if not return a default forecast
+		for (Integer checked : request.getCustomForecast().values()) {
+			if (checked != null) {
+				custom = true;
+			}
+		}
+
+		List<Map<String, Object>> selectedData = new ArrayList<>();
+		for (WeatherResponse.ForecastList forecast : request.getWeatherResponse().getList()) {
+			Map<String, Object> forecastData = new HashMap<>();
+			for(Map.Entry<String, Integer> entry : request.getCustomForecast().entrySet()) {
+				if (entry.getValue() == 1) {
+					String field = entry.getKey();
+					Object value = getFieldValue(forecast, field);
+					forecastData.put(field, value);
+				}
+			selectedData.add(forecastData);
+			}
+		}
+		model.addAttribute("selectedData", selectedData);
 		
-		return "weather";
+		
+//		if (custom) { 
+//		return "custom";
+//	}
+	return "weather";
+	}
+	
+	private Object getFieldValue(WeatherResponse.ForecastList forecast, String field) {
+		switch(field) {
+		case "temperature":
+			return forecast.getMain().getTemp();
+		case "feelsLike":
+			return forecast.getMain().getFeelsLike();
+		case "pressure":
+			return forecast.getMain().getPressure();
+		case "humidity":
+			return forecast.getMain().getHumidity();
+		case "clouds":
+			return forecast.getClouds();
+		case "visiblity":
+			return forecast.getVisibility();
+		case "windSpeed":
+			return forecast.getWind().getSpeed();
+		case "windDirection":
+			return forecast.getWind().getDirection();
+		case"windGust":
+			return forecast.getWind().getGust();
+		case "pop":
+			return forecast.getPopPercentage();
+		case "rainAmount":
+			return forecast.getRain();
+		case "snowAmount":
+			return forecast.getSnow();
+		}
+		return "";
 	}
 }

@@ -1,15 +1,14 @@
 package com.stevevrhodes.justWeather;
 
 import java.io.IOException;
-import java.sql.Date;
-import java.time.LocalDate;
-import java.time.chrono.ChronoLocalDate;
-
-import com.fasterxml.jackson.databind.JsonNode;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Request{
 	private String city;
+	private String country;
 	private WeatherResponse weatherResponse;
+	private Map<String, Integer> customForecast = new HashMap<>();
 
 	public Request() {}
 	
@@ -27,11 +26,26 @@ public class Request{
 		this.city = city;
 	}
 	
+	public String getCountry() {
+		return country;
+	}
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
 	public WeatherResponse getWeatherResponse() {
 		return weatherResponse;
 	}
 	public void setWeatherResponse(WeatherResponse weatherResponse) {
 		this.weatherResponse = weatherResponse;
+	}
+	
+	public Map<String, Integer> getCustomForecast() {
+		return customForecast;
+	}
+	
+	public void setCustomForecast(Map<String, Integer> customForecast) {
+	    this.customForecast = customForecast;
 	}
 
 }

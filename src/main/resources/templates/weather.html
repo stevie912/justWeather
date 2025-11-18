@@ -46,6 +46,7 @@
 	    	<button type="submit" class="btn btn-outline-light btn-sm">New forecacst</button>
 		</form>
 		<br/>
+		<p th:text="${request.getCountry() + ' : ' + request.customForecast['temperature'] + ' : ' + request.customForecast['feelsLike']}"></p>
 		
 		<div class="container text-center">
 			<div class="row justify-content-md-center" th:each="i : ${#numbers.sequence(0,3)}">	<!--iterating over 4 forecasts; can be 8+ by changing the '3' to '7'-->

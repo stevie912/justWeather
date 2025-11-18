@@ -8,28 +8,53 @@
 <!--opens <body>-->
 <div th:replace="~{fragments/header :: header}">	
 </div>
-	<div class="text-center">
+	<div>
 		<form th:action="@{/weather}" th:object="${request}" method="post">
 			<div style="display:flex; justify-content: center; align-items: center;" class="">
 				<input type="text" id="city" th:field="*{city}" class="form-control m-1" placeholder="Enter city" required/>
-				<input type="text" id="country" class="form-control m-1" placeholder="country (opt)"/>
+				<input type="text" id="country" class="form-control m-1" placeholder="country (opt)" th:field="*{country}"/>
 				<button onclick="getLocation()" class="btn btn-outline-light m-1 fa fa-map-marker" style="font-size: 24px"></button>
-
 			</div>
 			<div style="display:flex; justify-content: center; align-items: center;" class="mt-3">
 				<button type="submit" class="btn btn-outline-light m-1">Get Weather</button>
 			</div>
+			<p id="unavailable"></p>	<!--field for geolocation fail message-->
+			<p class="text-center">Choose data for custom forecast</p>
+			<div >
+				<label><input type="checkbox" id="temperature" value="1" th:field="*{customForecast['temperature']}"> Temperature</label>
+				<label><input type="checkbox" id="feelsLike" value="1" th:field="*{customForecast['feelsLike']}"> Feels like</label>
+				<br/>
+				<label><input type="checkbox" id="pressure" value="1" th:field="*{customForecast['pressure']}"> Atmospheric pressure</label>
+				<label><input type="checkbox" id="humidty" value="humidity"> Humidty</label>
+				<br/>
+				<label><input type="checkbox" id="clouds" value="1" th:field="*{customForecast['clouds']}"> Cloud cover</label>
+				<label><input type="checkbox" id="visibility" value="1" th:field="*{customForecast['visibility']}"> Visibility</label>
+				</br>
+				<label><input type="checkbox" id="windSpeed" value="1" th:field="*{customForecast['windSpeed']}"> Wind speed</label>
+				<label><input type="checkbox" id="windDirection" value="1" th:field="*{customForecast['windDirection']}"> Wind direction</label>
+				<label ><input type="checkbox" id="WindGust" value="1" th:field="*{customForecast['windGust']}"> Wind gust</label>
+				<br/>
+				<label><input type="checkbox" id="pop" value="1" th:field="*{customForecast['pop']}"> POP</label>
+				<label><input type="checkbox" id="rainAmount" value="1" th:field="*{customForecast['rainAmount']}"> Rain amount</label>
+				<label><input type="checkbox" id="snowAmount" value="1" th:field="*{customForecast['snowAmount']}"> Snow amount</label>
+				<br/>
+				<label><input type="checkbox" id="all" value="1" th:field="*{customForecast['all']}"> All data</label>
+			</div>
 		</form>
-		<p id="locationCity"></p>
 	</div>
+		
+<br/>
+<br/>
+<br/>
+<br/>
 
 	<script>
-		const x = document.getElementById("locationCity");
+		const x = document.getElementById("unavailable");
 		function getLocation() {
 			if (navigator.geolocation) {
 				navigator.geolocation.getCurrentPosition(success, error);
 			} else {
-				x.innerHTML="Geolocation unavailable";
+				x.innerHTML="Geolocation service unavailable";
 			}
 		}
 		function success(position) {
