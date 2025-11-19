@@ -1,5 +1,5 @@
 
-<body th:fragment="header" class="bg-primary bg-gradient text-white d-flex justify-content-center align-items-center flex-column" style="min-height: 100vh; position: relative;">
+<body th:fragment="header" class="text-center py-4">
 <!--	<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
       <div class="container-fluid">
         <a class="navbar-brand" href="/" th:href="@{/}">justWeather</a>
@@ -8,13 +8,17 @@
 
 		
 	<div class="">
-			<div class="page-header" id="banner">
-				<div class="d-none d-md-block">
-					<a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-1" style="font-weight: 700; font-size: 6rem;">justWeather</h1></a>
-				</div>
-				<div class="d-md-none">
-                    <a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-3" style="font-weight: 700; font-size: 4rem;">justWeather</h1></a>
-				</div>
+		<div class="page-header" id="banner">
+			<div class="d-none d-lg-block">
+				<a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-1" style="font-weight: 700; font-size: 6rem;">justWeather</h1></a>
+			</div>
+			<div class="d-none d-md-block d-lg-none">
+			    <a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-3" style="font-weight: 700; font-size: 5rem;">justWeather</h1></a>
+			</div>
+			<div class="d-md-none">
+                <a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-3" style="font-weight: 700; font-size: 4rem;">justWeather</h1></a>
 			</div>
 		</div>
-		<br/>
+	</div>
+	<br/>
+	

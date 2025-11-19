@@ -11,7 +11,6 @@ package com.stevevrhodes.justWeather;
 import java.util.List;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.security.KeyStore.Entry;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -55,26 +54,26 @@ public class JustWeatherController {
 				custom = true;
 			}
 		}
-
-		List<Map<String, Object>> selectedData = new ArrayList<>();
-		for (WeatherResponse.ForecastList forecast : request.getWeatherResponse().getList()) {
-			Map<String, Object> forecastData = new HashMap<>();
-			for(Map.Entry<String, Integer> entry : request.getCustomForecast().entrySet()) {
-				if (entry.getValue() == 1) {
-					String field = entry.getKey();
-					Object value = getFieldValue(forecast, field);
-					forecastData.put(field, value);
+		
+		if (custom) { 
+			//create custom forecast
+			List<Map<String, Object>> selectedData = new ArrayList<>();
+			for (WeatherResponse.ForecastList forecast : request.getWeatherResponse().getList()) {
+				Map<String, Object> forecastData = new HashMap<>();
+				for(Map.Entry<String, Integer> entry : request.getCustomForecast().entrySet()) {
+					if (entry.getValue() != null) {
+						String field = entry.getKey();
+						Object value = getFieldValue(forecast, field);
+						forecastData.put(field, value);
+					}
 				}
-			selectedData.add(forecastData);
+				selectedData.add(forecastData);
 			}
+			model.addAttribute("selectedData", selectedData);
+			return "custom";
 		}
-		model.addAttribute("selectedData", selectedData);
 		
-		
-//		if (custom) { 
-//		return "custom";
-//	}
-	return "weather";
+		return "weather";
 	}
 	
 	private Object getFieldValue(WeatherResponse.ForecastList forecast, String field) {
@@ -100,10 +99,10 @@ public class JustWeatherController {
 		case "pop":
 			return forecast.getPopPercentage();
 		case "rainAmount":
-			return forecast.getRain();
+			return forecast.getRain().getThreeH();
 		case "snowAmount":
-			return forecast.getSnow();
+			return forecast.getSnow().getThreeH();
 		}
-		return "";
+		return "n/a";
 	}
 }

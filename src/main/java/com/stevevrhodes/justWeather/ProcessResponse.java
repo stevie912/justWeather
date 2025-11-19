@@ -9,6 +9,9 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
+//import com.stevevrhodes.justWeather.WeatherRecord.Rain;
+import com.stevevrhodes.justWeather.WeatherResponse.ForecastList;
+
 public class ProcessResponse {
 	
 	ProcessResponse() {}
@@ -40,6 +43,20 @@ public class ProcessResponse {
 		for (WeatherResponse.ForecastList forecast : response.getList()) {
 			int popPercentage = (int) (forecast.getPop() * 100);
 			forecast.setPopPercentage(popPercentage);
+		}
+		
+		//replace null amounts with 0
+		for (WeatherResponse.ForecastList forecast : response.getList()) {
+			if (forecast.getRain() == null) {
+				WeatherResponse.Rain rain = new WeatherResponse.Rain();
+				rain.setThreeH(0);
+				forecast.setRain(rain);
+			}
+			if (forecast.getSnow() == null) {
+				WeatherResponse.Snow snow = new WeatherResponse.Snow();
+				snow.setThreeH(0);
+				forecast.setSnow(snow);
+			}
 		}
 		
 		//combine rain and snow volumes to single variable
