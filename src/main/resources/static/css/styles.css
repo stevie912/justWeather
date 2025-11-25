@@ -1,0 +1,50 @@
+body {
+    min-height: 100vh;
+    background-image: url('/bkg_screens/sky_grad_mbl2.jpg');
+}
+
+@media (min-width: 50px) {
+    body {
+        background-image: url('/bkg_screens/sky_grad_mbl2.jpg') !important;
+        background-size: cover !important;
+		background-attachment: fixed;
+        background-repeat: no-repeat !important;
+    }
+}
+
+@media (min-width: 576px) {
+    body {
+        background-image: url('/bkg_screens/sky_grad_tab_v.jpg') !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+@media (min-width: 992px) {
+    body {
+        background-image: url('/bkg_screens/sky_grad_dsk_tab.jpg') !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+@media only screen and (orientation: landscape) {
+    body {
+        background-image: url('/bkg_screens/sky_grad_dsk_tab.jpg') !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+.table-dark-transparent {
+    background-color: rgba(10, 20, 50, 0.1) !important;
+	border-style: none;
+}
+
+.table-dark-transparent > :not(caption) > * > * {
+    background-color: rgba(10, 20, 50, 0.2) !important;
+	border-style: none;
+}

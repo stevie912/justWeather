@@ -4,8 +4,7 @@ package com.stevevrhodes.justWeather;
 /*
  * TODO for project:
  * Ver 1:
- * more robust city selection...country? can I do 'use location'?
- * split mobile and desktop views
+ * make use of country field - convert to country code for query
  * add option for length of forecast
  */
 import java.util.List;

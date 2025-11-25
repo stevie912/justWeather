@@ -1,0 +1,148 @@
+<!DOCTYPE HTML>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head  th:replace="~{fragments/head :: head}">
+</head>
+
+<!--<body class="bg-primary bg-gradient text-white d-flex flex-column" style="min-height: 100vh; ">
+-->	
+
+<body class="text-white d-flex flex-column">
+
+	<main class="container d-flex justify-content-center align-items-center flex-column flex-grow-1 pb-5 mb-5">
+		<div class="page-header mb-5" id="banner">
+				<div class="d-none d-lg-block">
+					<a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-1" style="font-weight: 700; font-size: 6rem;">justWeather</h1></a>
+				</div>
+				<div class="d-none d-md-block d-lg-none">
+				    <a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-3" style="font-weight: 700; font-size: 5rem;">justWeather</h1></a>
+				</div>
+				<div class="d-md-none">
+		            <a href="/" style="text-decoration: none; color: inherit;"><h1 class="display-3" style="font-weight: 700; font-size: 4rem;">justWeather</h1></a>
+				</div>
+			</div>	
+			<div class="text-center">
+		        <h2 th:text="'Weather Forecast for ' + ${request.city}"></h2>
+				<p th:text="'Sunrise: ' + ${request.weatherResponse.getCity().getSunriseTxt()} + ' &nbsp&nbsp|&nbsp&nbsp  Sunset: ' + ${request.weatherResponse.getCity().getSunsetTxt()}"></p>
+		    </div>
+			<!--desktop view-->
+			<div class="justify-content-center text-center d-none d-lg-block">
+				<table class="table">
+					<thead>
+			            <tr>
+							<th>Time</th>
+			                <th>Description</th>
+			                <th>Temp (C)</th>
+							<th>Feels Like (C)</th>
+							<th>Humidity (%)</th>
+			                <th>POP (%)</th>
+			                <th>Cloudiness (%)</th>
+			                <th>Wind (Kmh)</th>
+						</tr>
+					</thead>
+					<tbody>
+			            <tr th:each="i : ${#numbers.sequence(0, 7)}">
+			                <td th:text="${request.weatherResponse.getList().get(i).getDtTxt()}"></td>
+			                <td th:text="${request.weatherResponse.getList().get(i).getWeather().get(0).getDescription()}"></td>
+			                <td th:text="${request.weatherResponse.getList().get(i).getMain().getTemp()}"></td>
+							<td th:text="${request.weatherResponse.getList().get(i).getMain().getFeelsLike()}"></td>
+							<td th:text="${request.weatherResponse.getList().get(i).getMain().getHumidity()}"></td>
+			                <td th:text="${request.weatherResponse.getList().get(i).getPopPercentage()}"></td>
+			                <td th:text="${request.weatherResponse.getList().get(i).getClouds().getAll()}"></td>
+			            	<td><span th:text="${request.weatherResponse.getList().get(i).getWind().getSpeed()}"></span> 
+								<span th:text="${request.weatherResponse.getList().get(i).getWind().getDirection()}"></span>
+							</td>
+						</tr>
+			        </tbody>
+				</table>
+				<div>
+					<br/>	
+					<form th:action="@{/}" method="get">
+				    	<button type="submit" class="btn btn-outline-light btn-sm">New forecacst</button>
+					</form>
+					<br/>
+				</div>
+			</div>
+			<!--mobile view-->
+			<div class="justify-content-center text-center d-lg-none">
+				<div class="mb-5">	
+					<form th:action="@{/}" method="get">
+				    	<button type="submit" class="btn btn-outline-light btn-sm">New forecacst</button>
+					</form>
+				</div>
+				<div class="" th:each="i : ${#numbers.sequence(0,16)}">	<!--iterating over 4 forecasts; can be 8+ by changing the '3' to '7'-->
+					<div class="rounded-4 overflow-hidden border mb-5">
+						<table class="table mb-0">
+							<thead>
+								<th colspan="2" th:text="${request.weatherResponse.getList().get(i).getDtTxt()}"></th>
+							</thead>
+							<tbody>
+								<tr> 
+									<td colspan="2" th:text="${request.weatherResponse.getList().get(i).getWeather().get(0).getDescription()}"></td>
+					<!--		    <td <img th:src="'https://openweathermap.org/img/wn/' + ${request.weatherResponse.getList().get(i).getWeather().get(0).getIcon()} + '@2x.png'" alt="Weather icon"></td>-->							
+								</tr>
+								<tr>
+									<td th:text="'Temp: ' + ${request.weatherResponse.getList().get(i).getMain().getTemp()} + ' °C'"></td>
+									<td th:text="'PPT: ' + ${request.weatherResponse.getList().get(i).getPopPercentage()} + '%, ' 
+												+ ${request.weatherResponse.getList().get(i).getPptTotal()} + 'mm'"></td>
+								</tr>
+								<tr>
+									<td th:text="'Feels Like: ' + ${request.weatherResponse.getList().get(i).getMain().getFeelsLike()} + ' °C'"></td>
+									<td th:text="'Humidity: ' + ${request.weatherResponse.getList().get(i).getMain().getHumidity()} + ' %'"></td>
+								</tr>
+								<tr>
+									<td th:text="'Cloudiness: ' + ${request.weatherResponse.getList().get(i).getClouds().getAll()} + ' %'"></td>
+									<td th:text="'Wind: ' + ${request.weatherResponse.getList().get(i).getWind().getSpeed()} + ' Kmh ' + ${request.weatherResponse.getList().get(i).getWind().getDirection()}"></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="mt-5">	
+					<form th:action="@{/}" method="get">
+				    	<button type="submit" class="btn btn-outline-light btn-sm">New forecacst</button>
+					</form>
+				</div>
+			</div>
+	</main>
+
+	<script>
+		const x = document.getElementById("unavailable");
+		function getLocation() {
+			if (navigator.geolocation) {
+				navigator.geolocation.getCurrentPosition(success, error);
+			} else {
+				x.innerHTML="Geolocation service unavailable";
+			}
+		}
+		function success(position) {
+			const lat = position.coords.latitude;
+			const lon = position.coords.longitude;
+			// get city name
+			fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+				.then(response => response.json())
+				.then(data => {
+					const city = data.address.city || data.address.town || data.address.village || "Unknown";
+					document.getElementById("city").value = city;
+					const country = data.address.country || "Unknown";
+					document.getElementById("country").value = country;
+				})
+				.catch(err => {
+					x.innerHTML = "Lat: " + lat + ", Lon: " + lon;
+				});
+		}
+		function error(err) {
+			x.innerHTML="Error";
+		}
+		
+		function showCustom() {
+			document.getElementById("customizeMenu").style="display: block";
+			document.getElementById("customizeButton").style="display: none";
+		}
+	</script>
+</body>
+
+<footer th:replace="~{fragments/footer :: footer}">
+</footer>
+
+</html>
