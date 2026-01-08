@@ -21,7 +21,7 @@ import org.springframework.stereotype.Service;
 public class WeatherApi {
 	
 	@Value("${WEATHER_apiKey}") 
-***REMOVED***
+	private String apiKey;
 	
 	private static final String BASE_URL = "https://api.openweathermap.org/data/2.5/forecast";
 	private String jsonString;
